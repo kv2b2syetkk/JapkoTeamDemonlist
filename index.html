@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAPKO'S DEMONLIST</title>
+<link href="https://fonts.cdnfonts.com/css/pusab" rel="stylesheet">
+
+<style>
+:root {
+  --red:#ed2639;
+  --bg:#101010;
+  --panel:#191919;
+  --border:#383838;
+  --white:#f5f5f5;
+  --muted:#aaa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,sans-serif;line-height:1.67
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  background:#151515;border-bottom:3px solid var(--red);
+  box-shadow:0 3px 12px #ed263922
+}
+.header{
+  max-width:1100px;margin:auto;padding:22px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:15px
+}
+.logo{font-family:'Pusab',sans-serif;font-size:26px}
+.logo span,.page-heading h1 span{color:var(--red)}
+.nav{display:flex;flex-wrap:wrap;gap:7px}
+.nav button{
+  background:transparent;color:#ddd;border:1px solid transparent;
+  border-radius:5px;padding:9px 13px
+}
+.nav button:hover,.nav button.active{
+  background:#381017;border-color:var(--red);color:white
+}
+.container{max-width:1050px;margin:auto;padding:25px 17px}
+.page{display:none}
+.page.active{display:block}
+.page-heading{
+  text-align:center;padding:30px 12px;
+  background:linear-gradient(120deg,#260a10,#171717);
+  border:1px solid #61202a;border-radius:7px;margin-bottom:22px
+}
+.page-heading h1{
+  font-family:'Pusab',sans-serif;
+  font-size:clamp(27px,6vw,43px);margin:0
+}
+.page-heading p{
+  color:var(--muted);margin:5px 0 0;
+  letter-spacing:2px;font-size:12px
+}
+.tabs{display:flex;gap:8px;margin:20px 0}
+.tabs button{
+  flex:1;background:#1b1b1b;color:#ddd;
+  border:1px solid var(--border);padding:13px 5px;
+  border-radius:5px;font-weight:bold
+}
+.tabs button.active,.tabs button:hover{
+  background:#4a101a;border-color:var(--red);color:white
+}
+.search{
+  width:100%;padding:13px;background:#171717;
+  border:1px solid var(--border);border-radius:5px;
+  color:white;margin-bottom:16px;outline:none
+}
+.search:focus{border-color:var(--red)}
+.list-header,.level-row{
+  display:grid;grid-template-columns:65px 1fr 125px;
+  align-items:center;gap:10px
+}
+.list-header{
+  padding:10px 15px;color:var(--muted);
+  font-size:12px;border-bottom:1px solid var(--border)
+}
+.level-list{display:flex;flex-direction:column;gap:5px}
+.level-row{
+  background:#1b1b1b;border:1px solid #292929;
+  border-left:3px solid var(--red);padding:13px 15px;
+  cursor:pointer;transition:.2s
+}
+.level-row:hover{
+  background:#242020;border-color:var(--red);
+  box-shadow:0 0 8px #ed263922
+}
+.level-rank{
+  font-family:'Pusab',sans-serif;color:var(--red);
+  font-size:21px;text-align:center
+}
+.level-name{font-family:'Pusab',sans-serif;font-size:17px}
+.level-creator{color:var(--muted);font-size:12px}
+.level-points{
+  text-align:right;color:var(--red);
+  font-family:'Pusab',sans-serif;font-size:14px
+}
+.level-progress{
+  display:block;color:var(--muted);
+  font:11px Arial,sans-serif;margin-top:3px
+}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.back-button{
+  background:#222;color:white;border:1px solid var(--border);
+  border-radius:5px;padding:10px 17px;margin-bottom:18px
+}
+.back-button:hover{border-color:var(--red)}
+.detail-heading{
+  text-align:center;background:linear-gradient(135deg,#310d14,#191919);
+  border:1px solid var(--red);border-radius:7px;padding:32px 15px
+}
+.detail-heading h1{
+  font-family:'Pusab',sans-serif;
+  font-size:clamp(28px,6vw,45px);margin:0;color:var(--red)
+}
+.detail-heading p{color:#bbb;margin:8px 0 0}
+.detail-quote{
+  text-align:center;padding:15px;color:#bbb;
+  border-bottom:1px solid var(--border);margin-bottom:20px
+}
+.video{
+  display:block;text-align:center;padding:14px;margin:20px 0;
+  background:#391018;border:1px solid var(--red);
+  border-radius:5px;color:white;font-weight:bold
+}
+.video:hover{background:#591522}
+.detail-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:9px
+}
+.detail-box{
+  background:#1b1b1b;border:1px solid var(--border);
+  border-radius:5px;padding:14px;text-align:center
+}
+.detail-box h3{color:var(--muted);font-size:12px;margin:0 0 5px}
+.detail-box p{font-weight:bold;margin:0;overflow-wrap:anywhere}
+.score{
+  text-align:center;background:#290c12;border:1px solid var(--red);
+  border-radius:5px;padding:20px;margin-top:15px
+}
+.score h2{margin:0;font-size:13px;color:#ccc}
+.score strong{
+  display:block;color:var(--red);
+  font-family:'Pusab',sans-serif;font-size:30px
+}
+.score small{color:var(--muted)}
+.history{
+  background:#1b1b1b;border:1px solid var(--border);
+  border-radius:5px;padding:18px;margin-top:15px
+}
+.history h3{margin:0 0 10px;color:var(--red)}
+.history p{margin:0;color:#bbb}
+.home-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin:20px 0
+}
+.stat{
+  text-align:center;background:#1b1b1b;border:1px solid var(--border);
+  padding:17px 5px;border-radius:5px
+}
+.stat strong{
+  display:block;color:var(--red);
+  font-family:'Pusab',sans-serif;font-size:23px
+}
+.stat span{color:var(--muted);font-size:11px}
+.section-title{
+  font-family:'Pusab',sans-serif;font-size:21px;
+  border-bottom:2px solid var(--red);
+  padding-bottom:9px;margin:28px 0 15px
+}
+.top-card{
+  background:#211316;border:1px solid var(--red);
+  border-radius:6px;padding:18px;cursor:pointer;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px
+}
+.top-card h3{font-family:'Pusab',sans-serif;color:var(--red);margin:0}
+.top-card p{color:var(--muted);margin:4px 0 0}
+.discord{
+  text-align:center;background:#210b10;border:1px solid var(--red);
+  border-radius:7px;padding:25px 12px;margin-top:35px
+}
+.discord h2{font-family:'Pusab',sans-serif;margin:0}
+.discord p{color:var(--muted)}
+.discord a{
+  display:inline-block;background:var(--red);color:white;
+  padding:11px 22px;border-radius:5px;font-weight:bold;
+  text-decoration:none
+}
+.player-card{
+  background:#1b1b1b;border:1px solid var(--border);
+  border-left:3px solid var(--red);padding:16px;margin:9px 0
+}
+.player-card h3{margin:0}
+.player-card p{margin:3px 0;color:var(--muted)}
+footer{
+  text-align:center;color:#777;padding:25px;
+  border-top:1px solid var(--border);font-size:12px
+}
+@media(max-width:600px){
+  .header{flex-direction:column;justify-content:center}
+  .nav{justify-content:center}
+  .nav button{font-size:11px;padding:8px}
+  .list-header,.level-row{
+    grid-template-columns:43px 1fr 90px;padding:11px 8px
+  }
+  .level-name{font-size:14px}
+  .level-points{font-size:11px}
+  .level-rank{font-size:17px}
+  .detail-grid{grid-template-columns:1fr 1fr}
+  .home-stats{gap:5px}
+  .stat strong{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="header">
+    <div class="logo">JAPKO'S <span>DEMONLIST</span></div>
+    <nav class="nav">
+      <button class="active" onclick="showPage('home',this)">HOME</button>
+      <button onclick="showPage('main',this)">DEMON LIST</button>
+      <button onclick="showPage('players',this)">PLAYERS</button>
+      <button onclick="showPage('records',this)">RECORDS</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="page active" id="home">
+  <div class="page-heading">
+    <h1>JAPKO'S <span>DEMONLIST</span></h1>
+    <p>OFFICIAL GEOMETRY DASH DEMONLIST</p>
+  </div>
+
+  <div class="home-stats">
+    <div class="stat"><strong>10</strong><span>MAIN LEVELS</span></div>
+    <div class="stat"><strong>500</strong><span>TOP 1 POINTS</span></div>
+    <div class="stat"><strong>JDL</strong><span>DEMONLIST</span></div>
+  </div>
+
+  <h2 class="section-title">CURRENT TOP 1</h2>
+  <div class="top-card" onclick="openLevel(0)">
+    <div><h3>#1 ---</h3><p>by ---</p></div>
+    <strong style="color:#ed2639">500.00 PTS</strong>
+  </div>
+
+  <h2 class="section-title">ABOUT JDL</h2>
+  <div class="player-card">
+    <h3>WELCOME TO JAPKO'S DEMONLIST</h3>
+    <p>A Geometry Dash community demonlist.</p>
+  </div>
+</section>
+
+<section class="page" id="main">
+  <div class="page-heading">
+    <h1>THE <span>DEMONLIST</span></h1>
+    <p>RANKED EXTREME DEMONS</p>
+  </div>
+
+  <div class="tabs">
+    <button class="active" onclick="changeList('main',this)">MAIN LIST</button>
+    <button onclick="changeList('extended',this)">EXTENDED</button>
+    <button onclick="changeList('legacy',this)">LEGACY</button>
+  </div>
+
+  <input class="search" id="search" placeholder="Search levels..." oninput="renderList()">
+
+  <div class="list-header">
+    <span>RANK</span><span>LEVEL / CREATOR</span>
+    <span style="text-align:right">POINTS</span>
+  </div>
+  <div class="level-list" id="levelList"></div>
+</section>
+
+<section class="page" id="players">
+  <div class="page-heading">
+    <h1>JDL <span>PLAYERS</span></h1>
+    <p>PLAYER RANKINGS</p>
+  </div>
+  <div class="player-card">
+    <h3>---</h3><p>---</p>
+  </div>
+</section>
+
+<section class="page" id="records">
+  <div class="page-heading">
+    <h1>JDL <span>RECORDS</span></h1>
+    <p>PLAYER COMPLETIONS</p>
+  </div>
+  <div class="player-card">
+    <h3>---</h3><p>---</p>
+  </div>
+</section>
+
+<section class="page" id="details">
+  <button class="back-button" onclick="backToList()">← BACK TO DEMON LIST</button>
+
+  <div class="detail-heading">
+    <h1 id="detailName">---</h1>
+    <p>Created by <strong id="detailCreator">---</strong></p>
+  </div>
+
+  <div class="detail-quote" id="detailQuote">---</div>
+  <a class="video" id="detailVideo" href="#" target="_blank">▶ WATCH ON YOUTUBE ↗</a>
+
+  <div class="detail-grid">
+    <div class="detail-box"><h3>LEVEL PASSWORD</h3><p id="detailPassword">---</p></div>
+    <div class="detail-box"><h3>LEVEL ID</h3><p id="detailID">---</p></div>
+    <div class="detail-box"><h3>PUBLISHER</h3><p id="detailPublisher">---</p></div>
+    <div class="detail-box"><h3>VERIFIER</h3><p id="detailVerifier">---</p></div>
+    <div class="detail-box"><h3>LEVEL LENGTH</h3><p id="detailLength">---</p></div>
+    <div class="detail-box"><h3>OBJECT COUNT</h3><p id="detailObjects">---</p></div>
+    <div class="detail-box"><h3>IN-GAME DIFFICULTY</h3><p id="detailDifficulty">---</p></div>
+    <div class="detail-box"><h3>CREATED IN</h3><p id="detailVersion">---</p></div>
+  </div>
+
+  <div class="score">
+    <h2>DEMONLIST SCORE (100%)</h2>
+    <strong id="detailScore">---</strong>
+    <small id="detailProgress">Progress (min. 77%): ---</small>
+  </div>
+
+  <div class="history">
+    <h3>POSITION HISTORY</h3>
+    <p id="detailHistory">---</p>
+  </div>
+</section>
+
+<div class="discord">
+  <h2>JAPKO'S COMMUNITY</h2>
+  <p>Join our Discord server!</p>
+  <a href="https://discord.gg/YHWuVY8QX" target="_blank">JOIN OUR DISCORD ↗</a>
+</div>
+
+</main>
+
+<footer>
+  JAPKO'S DEMONLIST © 2026<br>
+  UNOFFICIAL GEOMETRY DASH COMMUNITY LIST
+</footer>
+
+<script>
+/* LEVEL DATA */
+
+const levels = [
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"500.00",progress:"50.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"480.00",progress:"48.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"460.00",progress:"46.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"440.00",progress:"44.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"420.00",progress:"42.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"400.00",progress:"40.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"380.00",progress:"38.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"360.00",progress:"36.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"340.00",progress:"34.00",list:"main"},
+  {name:"---",creator:"---",publisher:"---",verifier:"---",points:"320.00",progress:"32.00",list:"main"}
+];
+
+let currentList="main";
+let previousPage="main";
+
+function showPage(id,button){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function changeList(list,button){
+  currentList=list;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderList();
+}
+
+function renderList(){
+  const container=document.getElementById("levelList");
+  const search=document.getElementById("search").value.toLowerCase();
+  const filtered=levels.filter(level=>
+    level.list===currentList &&
+    (level.name.toLowerCase().includes(search) ||
+     level.creator.toLowerCase().includes(search))
+  );
+
+  container.innerHTML="";
+
+  if(filtered.length===0){
+    container.innerHTML='<div class="empty">No levels found.</div>';
+    return;
+  }
+
+  filtered.forEach(level=>{
+    const rank=levels.indexOf(level)+1;
+    const row=document.createElement("div");
+    row.className="level-row";
+    row.innerHTML=`
+      <div class="level-rank">#${rank}</div>
+      <div>
+        <div class="level-name"></div>
+        <div class="level-creator"></div>
+      </div>
+      <div class="level-points">
+        ${level.points} PTS
+        <span class="level-progress">Progress: ${level.progress}</span>
+      </div>
+    `;
+    row.querySelector(".level-name").textContent=level.name;
+    row.querySelector(".level-creator").textContent="by "+level.creator;
+    row.addEventListener("click",()=>openLevel(level));
+    container.appendChild(row);
+  });
+}
+
+function openLevel(level){
+  previousPage=document.getElementById("main").classList.contains("active")?"main":"home";
+
+  document.getElementById("detailName").textContent=level.name;
+  document.getElementById("detailCreator").textContent=level.creator;
+  document.getElementById("detailPublisher").textContent=level.publisher;
+  document.getElementById("detailVerifier").textContent=level.verifier;
+
+  document.getElementById("detailPassword").textContent=level.password||"---";
+  document.getElementById("detailID").textContent=level.id||"---";
+  document.getElementById("detailLength").textContent=level.length||"---";
+  document.getElementById("detailObjects").textContent=level.objects||"---";
+  document.getElementById("detailDifficulty").textContent=level.difficulty||"---";
+  document.getElementById("detailVersion").textContent=level.version||"---";
+  document.getElementById("detailScore").textContent=level.points;
+  document.getElementById("detailProgress").textContent="Progress (min. 77%): "+level.progress;
+  document.getElementById("detailQuote").textContent=level.quote||"---";
+  document.getElementById("detailHistory").textContent="---";
+
+  const video=document.getElementById("detailVideo");
+  if(level.video){
+    video.style.display="block";
+    video.href=level.video;
+  }else{
+    video.style.display="none";
+  }
+
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("details").classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function backToList(){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(previousPage).classList.add("active");
+  window.scrollTo(0,0);
+}
+
+renderList();
+</script>
+</body>
+</html>
