@@ -4,11 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JAPKO'S DEMONLIST</title>
+<title>JAPKOTEAM DEMONLIST</title>
 <link href="https://fonts.cdnfonts.com/css/pusab" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --red:#ed2639;
   --bg:#101010;
   --panel:#191919;
@@ -45,6 +45,87 @@ header{
 .container{max-width:1050px;margin:auto;padding:25px 17px}
 .page{display:none}
 .page.active{display:block}
+
+/* WELCOME PAGE */
+
+#welcome{
+  min-height:calc(100vh - 150px);
+}
+.welcome-hero{
+  text-align:center;
+  padding:75px 15px 65px;
+  background:
+    radial-gradient(ellipse at center,#3b0d16 0%,#1b1113 48%,#151515 100%);
+  border:1px solid #61202a;
+  border-radius:8px;
+  margin-bottom:25px;
+}
+.welcome-logo{
+  font-family:'Pusab',sans-serif;
+  font-size:clamp(34px,8vw,65px);
+  line-height:1.3;
+  margin:0;
+  text-shadow:0 0 8px #ed263933;
+}
+.welcome-logo span{color:var(--red)}
+.welcome-subtitle{
+  color:#aaa;
+  letter-spacing:3px;
+  font-size:12px;
+  margin:12px 0 28px;
+}
+.explore-button{
+  display:inline-block;
+  background:var(--red);
+  color:white;
+  border:1px solid #ff5363;
+  border-radius:5px;
+  padding:15px 34px;
+  font-family:'Pusab',sans-serif;
+  font-size:16px;
+  transition:.2s;
+}
+.explore-button:hover{
+  background:#bd1d2d;
+  transform:translateY(-2px);
+  box-shadow:0 0 10px #ed263944;
+}
+.welcome-note{
+  color:#888;
+  font-size:12px;
+  margin-top:18px;
+}
+.changelog{
+  background:#1b1b1b;
+  border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  border-radius:5px;
+  padding:18px;
+  margin-bottom:20px;
+}
+.change-version{
+  color:var(--red);
+  font-family:'Pusab',sans-serif;
+  margin-bottom:10px;
+}
+.change-version span{
+  color:#888;
+  font:11px Arial,sans-serif;
+  margin-left:8px;
+}
+.changelog p{
+  color:#bbb;
+  margin:5px 0;
+  font-size:14px;
+}
+.change-date{
+  color:#777;
+  font-size:11px;
+  margin-top:12px;
+}
+
+/* GENERAL */
+
 .page-heading{
   text-align:center;padding:30px 12px;
   background:linear-gradient(120deg,#260a10,#171717);
@@ -106,6 +187,9 @@ header{
   font:11px Arial,sans-serif;margin-top:3px
 }
 .empty{text-align:center;color:var(--muted);padding:30px}
+
+/* DETAILS */
+
 .back-button{
   background:#222;color:white;border:1px solid var(--border);
   border-radius:5px;padding:10px 17px;margin-bottom:18px
@@ -155,6 +239,9 @@ header{
 }
 .history h3{margin:0 0 10px;color:var(--red)}
 .history p{margin:0;color:#bbb}
+
+/* HOME */
+
 .home-stats{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:10px;margin:20px 0
@@ -181,6 +268,9 @@ header{
 }
 .top-card h3{font-family:'Pusab',sans-serif;color:var(--red);margin:0}
 .top-card p{color:var(--muted);margin:4px 0 0}
+
+/* DISCORD AND FOOTER */
+
 .discord{
   text-align:center;background:#210b10;border:1px solid var(--red);
   border-radius:7px;padding:25px 12px;margin-top:35px
@@ -202,6 +292,7 @@ footer{
   text-align:center;color:#777;padding:25px;
   border-top:1px solid var(--border);font-size:12px
 }
+
 @media(max-width:600px){
   .header{flex-direction:column;justify-content:center}
   .nav{justify-content:center}
@@ -215,16 +306,18 @@ footer{
   .detail-grid{grid-template-columns:1fr 1fr}
   .home-stats{gap:5px}
   .stat strong{font-size:17px}
+  .welcome-hero{padding:55px 12px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="header">
     <div class="logo">JAPKO'S <span>DEMONLIST</span></div>
     <nav class="nav">
-      <button class="active" onclick="showPage('home',this)">HOME</button>
+      <button onclick="showPage('home',this)">HOME</button>
       <button onclick="showPage('main',this)">DEMON LIST</button>
       <button onclick="showPage('players',this)">PLAYERS</button>
       <button onclick="showPage('records',this)">RECORDS</button>
@@ -234,7 +327,49 @@ footer{
 
 <main class="container">
 
-<section class="page active" id="home">
+<!-- WELCOME PAGE -->
+
+<section class="page active" id="welcome">
+
+  <div class="welcome-hero">
+    <h1 class="welcome-logo">
+      JAPKO'S <span>DEMONLIST</span>
+    </h1>
+
+    <p class="welcome-subtitle">
+      OFFICIAL GEOMETRY DASH DEMONLIST
+    </p>
+
+    <button class="explore-button" onclick="showPage('home')">
+      EXPLORE THE LIST →
+    </button>
+
+    <div class="welcome-note">
+      Welcome to Japko's Demonlist.
+    </div>
+  </div>
+
+  <h2 class="section-title">LATEST CHANGELOG</h2>
+
+  <div class="changelog">
+    <div class="change-version">
+      VERSION 1.0
+      <span>INITIAL RELEASE</span>
+    </div>
+    <p>• Website launched.</p>
+    <p>• Main List added.</p>
+    <p>• Extended and Legacy sections added.</p>
+    <p>• Player and Records pages added.</p>
+    <p>• TOP 10 point system added.</p>
+    <div class="change-date">DECEMBER 2026</div>
+  </div>
+
+</section>
+
+<!-- HOME -->
+
+<section class="page" id="home">
+
   <div class="page-heading">
     <h1>JAPKO'S <span>DEMONLIST</span></h1>
     <p>OFFICIAL GEOMETRY DASH DEMONLIST</p>
@@ -247,6 +382,7 @@ footer{
   </div>
 
   <h2 class="section-title">CURRENT TOP 1</h2>
+
   <div class="top-card" onclick="openLevel(0)">
     <div><h3>#1 ---</h3><p>by ---</p></div>
     <strong style="color:#ed2639">500.00 PTS</strong>
@@ -257,9 +393,13 @@ footer{
     <h3>WELCOME TO JAPKO'S DEMONLIST</h3>
     <p>A Geometry Dash community demonlist.</p>
   </div>
+
 </section>
 
+<!-- DEMON LIST -->
+
 <section class="page" id="main">
+
   <div class="page-heading">
     <h1>THE <span>DEMONLIST</span></h1>
     <p>RANKED EXTREME DEMONS</p>
@@ -274,11 +414,16 @@ footer{
   <input class="search" id="search" placeholder="Search levels..." oninput="renderList()">
 
   <div class="list-header">
-    <span>RANK</span><span>LEVEL / CREATOR</span>
+    <span>RANK</span>
+    <span>LEVEL / CREATOR</span>
     <span style="text-align:right">POINTS</span>
   </div>
+
   <div class="level-list" id="levelList"></div>
+
 </section>
+
+<!-- PLAYERS -->
 
 <section class="page" id="players">
   <div class="page-heading">
@@ -290,6 +435,8 @@ footer{
   </div>
 </section>
 
+<!-- RECORDS -->
+
 <section class="page" id="records">
   <div class="page-heading">
     <h1>JDL <span>RECORDS</span></h1>
@@ -300,7 +447,10 @@ footer{
   </div>
 </section>
 
+<!-- LEVEL DETAILS -->
+
 <section class="page" id="details">
+
   <button class="back-button" onclick="backToList()">← BACK TO DEMON LIST</button>
 
   <div class="detail-heading">
@@ -309,7 +459,10 @@ footer{
   </div>
 
   <div class="detail-quote" id="detailQuote">---</div>
-  <a class="video" id="detailVideo" href="#" target="_blank">▶ WATCH ON YOUTUBE ↗</a>
+
+  <a class="video" id="detailVideo" href="#" target="_blank">
+    ▶ WATCH ON YOUTUBE ↗
+  </a>
 
   <div class="detail-grid">
     <div class="detail-box"><h3>LEVEL PASSWORD</h3><p id="detailPassword">---</p></div>
@@ -332,12 +485,17 @@ footer{
     <h3>POSITION HISTORY</h3>
     <p id="detailHistory">---</p>
   </div>
+
 </section>
+
+<!-- DISCORD -->
 
 <div class="discord">
   <h2>JAPKO'S COMMUNITY</h2>
   <p>Join our Discord server!</p>
-  <a href="https://discord.gg/YHWuVY8QX" target="_blank">JOIN OUR DISCORD ↗</a>
+  <a href="https://discord.gg/YHWuVY8QX" target="_blank">
+    JOIN OUR DISCORD ↗
+  </a>
 </div>
 
 </main>
@@ -348,6 +506,7 @@ footer{
 </footer>
 
 <script>
+
 /* LEVEL DATA */
 
 const levels = [
@@ -367,23 +526,40 @@ let currentList="main";
 let previousPage="main";
 
 function showPage(id,button){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+  document.querySelectorAll(".page").forEach(page=>
+    page.classList.remove("active")
+  );
+
   document.getElementById(id).classList.add("active");
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll(".nav button").forEach(btn=>
+    btn.classList.remove("active")
+  );
+
   if(button)button.classList.add("active");
+
   window.scrollTo(0,0);
 }
 
 function changeList(list,button){
+
   currentList=list;
-  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll(".tabs button").forEach(btn=>
+    btn.classList.remove("active")
+  );
+
   button.classList.add("active");
+
   renderList();
 }
 
 function renderList(){
+
   const container=document.getElementById("levelList");
   const search=document.getElementById("search").value.toLowerCase();
+
   const filtered=levels.filter(level=>
     level.list===currentList &&
     (level.name.toLowerCase().includes(search) ||
@@ -398,9 +574,11 @@ function renderList(){
   }
 
   filtered.forEach(level=>{
+
     const rank=levels.indexOf(level)+1;
     const row=document.createElement("div");
     row.className="level-row";
+
     row.innerHTML=`
       <div class="level-rank">#${rank}</div>
       <div>
@@ -412,15 +590,19 @@ function renderList(){
         <span class="level-progress">Progress: ${level.progress}</span>
       </div>
     `;
+
     row.querySelector(".level-name").textContent=level.name;
     row.querySelector(".level-creator").textContent="by "+level.creator;
+
     row.addEventListener("click",()=>openLevel(level));
     container.appendChild(row);
   });
 }
 
 function openLevel(level){
-  previousPage=document.getElementById("main").classList.contains("active")?"main":"home";
+
+  previousPage=document.getElementById("main").classList.contains("active")
+    ?"main":"home";
 
   document.getElementById("detailName").textContent=level.name;
   document.getElementById("detailCreator").textContent=level.creator;
@@ -433,12 +615,16 @@ function openLevel(level){
   document.getElementById("detailObjects").textContent=level.objects||"---";
   document.getElementById("detailDifficulty").textContent=level.difficulty||"---";
   document.getElementById("detailVersion").textContent=level.version||"---";
+
   document.getElementById("detailScore").textContent=level.points;
-  document.getElementById("detailProgress").textContent="Progress (min. 77%): "+level.progress;
+  document.getElementById("detailProgress").textContent=
+    "Progress (min. 77%): "+level.progress;
+
   document.getElementById("detailQuote").textContent=level.quote||"---";
   document.getElementById("detailHistory").textContent="---";
 
   const video=document.getElementById("detailVideo");
+
   if(level.video){
     video.style.display="block";
     video.href=level.video;
@@ -446,18 +632,27 @@ function openLevel(level){
     video.style.display="none";
   }
 
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(page=>
+    page.classList.remove("active")
+  );
+
   document.getElementById("details").classList.add("active");
   window.scrollTo(0,0);
 }
 
 function backToList(){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+  document.querySelectorAll(".page").forEach(page=>
+    page.classList.remove("active")
+  );
+
   document.getElementById(previousPage).classList.add("active");
   window.scrollTo(0,0);
 }
 
 renderList();
+
 </script>
+
 </body>
 </html>
